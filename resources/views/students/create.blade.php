@@ -1,7 +1,5 @@
-@extends('layout')
-
-@section('content')
-    <h2>Add a Student</h2>
+<x-layout>
+    <x-slot:title>Add a Student</x-slot:title>
 
     <form>
         <label>Student Name:</label><br>
@@ -16,7 +14,10 @@
         <label>Student Year-Level:</label><br>
         <input type="text"><br><br>
 
-        <button>Add Student</button>
-        <a href="{{ route('students.index') }}">Cancel</a>
+        <button type="submit">Add Student</button>
+        
+        <x-buttons :url="route('students.index')">
+            Cancel
+        </x-buttons>
     </form>
-@endsection
+</x-layout>

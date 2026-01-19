@@ -1,11 +1,9 @@
-@extends('layout')
+<x-layout>
+    <x-slot:title>Student List</x-slot:title>
 
-@section('content')
-    <h2>Student List</h2>
-
-    <a href="{{ route('students.create') }}">
-        <button type="button">Add New Student</button>
-    </a>
+    <x-buttons :url="route('students.create')">
+        Add New Student
+    </x-buttons>
     
     <br><br>
 
@@ -25,11 +23,11 @@
                 <td>{{ $sample['course'] }}</td>
                 <td>{{ $sample['year'] }}</td>
                 <td>
-                    <a href="{{ url('/students/'.$id) }}">View</a> | 
-                    <a href="{{ url('/students/'.$id.'/edit') }}">Edit</a>
+                    <x-buttons :url="url('/students/'.$id)">View</x-buttons>
+                    <x-buttons :url="url('/students/'.$id.'/edit')">Edit</x-buttons>
                 </td>
             </tr>
             @endforeach
         </tbody>
     </table>
-@endsection
+</x-layout>

@@ -1,7 +1,5 @@
-@extends('layout')
-
-@section('content')
-    <h1>Student Profile</h1>
+<x-layout>
+    <x-slot:title>Student Profile - {{ $student['name'] ?? 'Not Found' }}</x-slot:title>
 
     @if ($student)
         <p><strong>Name:</strong> {{ $student['name'] }}</p>
@@ -14,7 +12,7 @@
 
     <br>
 
-    <a href="{{ route('students.index') }}">
-        <button type="button">Back to Student List</button>
-    </a>
-@endsection
+    <x-buttons :url="route('students.index')">
+        Back to Student List
+    </x-buttons>
+</x-layout>
