@@ -17,14 +17,20 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($samples as $id => $sample)
+            @foreach ($students as $student)
             <tr>
-                <td>{{ $sample['name'] }}</td>
-                <td>{{ $sample['course'] }}</td>
-                <td>{{ $sample['year'] }}</td>
+                <td>{{ $student->name }}</td>
+                <td>{{ $student->course }}</td>
+                <td>{{ $student->year }}</td>
                 <td>
-                    <x-buttons :url="url('/students/'.$id)">View</x-buttons>
-                    <x-buttons :url="url('/students/'.$id.'/edit')">Edit</x-buttons>
+                    <x-buttons :url="route('students.show', $student->id)">View</x-buttons>
+                    <x-buttons :url="route('students.edit', $student->id)">Edit</x-buttons>
+                    
+                    <form action="{{ route('students.destroy', $student->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" style="cursor:pointer;">Delete</button>
+                    </form>
                 </td>
             </tr>
             @endforeach
